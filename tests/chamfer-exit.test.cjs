@@ -54,7 +54,9 @@ for (const tab of SHAPES) {
 // the chamfer drawing and no exitChamferMode for it: opening any chamfer
 // shape's tab must redraw it.
 test('opening a chamfer shape\'s tab redraws its preview', () => {
-  const sw = fn('switchTab');
+  // switchTab redraws through redrawTabPreviews.
+  assert.match(fn('switchTab'), /redrawTabPreviews\(target\)/);
+  const sw = fn('redrawTabPreviews');
   SHAPES.forEach((tab) => {
     const re = new RegExp("if \\(target === '" + tab + "'\\) (setTimeout\\()?" + PREVIEWS[tab] + '\\b');
     assert.match(sw, re, tab);
